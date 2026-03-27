@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>AI Insurance System - Mobile Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --secondary: #764ba2;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --card-shadow-lg: 0 10px 15px rgba(0,0,0,0.15);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 12px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Header - Mobile Optimized */
+        .header {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            padding: 8px 16px;
+            background: #f8f9ff;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--bg-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Cards - Mobile First */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Form Elements - Touch Friendly */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            background: white;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Buttons - Large & Touch-Friendly */
+        .btn {
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 12px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--success);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            box-shadow: 0 4px 12px rgba(237, 137, 54, 0.3);
+        }
+
+        .btn-info {
+            background: #4299e1;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .btn-group {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .btn-group {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        /* Workflow Visualization - Mobile Adapted */
+        .workflow-viz {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8f9ff;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .workflow-viz {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .agent-node {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 140px;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 640px) {
+            .agent-node {
+                margin: 0 6px;
+            }
+        }
+
+        .agent-node.active {
+            background: var(--bg-gradient);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .agent-node h3 {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .agent-node p {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: bold;
+            transform: rotate(90deg);
+        }
+
+        @media (min-width: 640px) {
+            .arrow {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* Output Box */
+        .output-box {
+            background: #f8f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .output-box.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .output-box h3 {
+            color: var(--primary);
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .product-card h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .product-card .coverage {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .product-card .premium {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .product-card .description {
+            color: #666;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* Commission Box */
+        .commission-box {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .commission-box h4 {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .commission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .commission-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .commission-item label {
+            font-size: 11px;
+            opacity: 0.9;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .commission-item .value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric-card {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-card h3 {
+            font-size: 26px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .metric-card p {
+            font-size: 11px;
+            opacity: 0.9;
+            line-height: 1.3;
+        }
+
+        /* Stats */
+        .client-stats {
+            margin-top: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .progress-bar {
+            width: 40%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--bg-gradient);
+            transition: width 1s ease;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            padding: 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .highlight-box.blue {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+        }
+
+        .highlight-box.green {
+            background: #f0fff4;
+            border-left: 4px solid var(--success);
+        }
+
+        .highlight-box.orange {
+            background: #fffaf0;
+            border-left: 4px solid var(--warning);
+        }
+
+        .highlight-box h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .highlight-box ul {
+            margin-left: 16px;
+            line-height: 1.6;
+            font-size: 12px;
+        }
+
+        /* KYC Section */
+        .kyc-section {
+            background: #fffaf0;
+            border: 2px solid #fbd38d;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+
+        .kyc-section h4 {
+            color: #744210;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .kyc-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .kyc-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .kyc-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .kyc-item .status {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .kyc-item .status.required {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .kyc-item .status.completed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        /* Product Database */
+        .product-database {
+            background: #f0fff4;
+            border: 2px solid #9ae6b4;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+
+        .product-database h4 {
+            color: #22543d;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .product-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-item .name {
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .product-item .category {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .product-item .badge {
+            background: var(--primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* ROI Section */
+        .roi-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 12px;
+        }
+
+        .roi-section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .roi-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .roi-item {
+            text-align: center;
+            padding: 16px;
+            background: #f8f9ff;
+            border-radius: 8px;
+        }
+
+        .roi-item .icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .roi-item h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .roi-item p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Illustration Table - Scrollable */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 12px 0;
+        }
+
+        .illustration-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 500px;
+        }
+
+        .illustration-table th {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .illustration-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .illustration-table tr:hover {
+            background: #f8f9ff;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: #e8eaff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin: 4px 4px 4px 0;
+            font-weight: 600;
+        }
+
+        /* Bottom Navigation - Mobile Sticky */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 16px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .bottom-nav .btn {
+            margin: 0;
+            padding: 12px 16px;
+            font-size: 14px;
+            min-height: 44px;
+        }
+
+        /* Spacer for bottom nav */
+        .bottom-spacer {
+            height: 70px;
+        }
+
+        /* Responsive Typography */
+        @media (max-width: 360px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .card h2 {
+                font-size: 16px;
+            }
+        }
+
+        /* Tablet & Desktop */
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 1200px;
+            }
+            
+            .dashboard-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+            
+            .bottom-nav {
+                display: none;
+            }
+            
+            .bottom-spacer {
+                display: none;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .bottom-nav, .btn {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 AI Insurance System</h1>
+            <p>Mobile Demo for Jessica</p>
+            <div class="nav-tabs">
+                <div class="nav-tab active">📋 Proposal</div>
+                <div class="nav-tab">💰 Commission</div>
+                <div class="nav-tab">📦 Products</div>
+                <div class="nav-tab">✅ KYC</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Input Panel -->
+            <div class="card">
+                <h2>📝 Client Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="clientName" placeholder="Ibu Sarah Tanjung">
+                    </div>
+                    <div class="form-group">
+                        <label>Usia</label>
+                        <input type="text" id="age" placeholder="38 tahun">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status Keluarga</label>
+                        <select id="familyStatus">
+                            <option value="">Pilih...</option>
+                            <option value="single">Single</option>
+                            <option value="married_no_kid">Menikah, no kids</option>
+                            <option value="married_with_kid">Menikah, ada anak</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Penghasilan/Bulan</label>
+                        <input type="text" id="income" placeholder="Rp 25.000.000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Budget Premi/Tahun</label>
+                    <input type="text" id="premiumBudget" placeholder="Rp 40.000.000">
+                </div>
+
+                <div class="form-group">
+                    <label>Kebutuhan Proteksi</label>
+                    <textarea id="protectionNeed" placeholder="Jiwa, Kesehatan, Pendidikan..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Catatan Khusus</label>
+                    <textarea id="notes" placeholder="Preferensi, concern..."></textarea>
+                </div>
+
+                <button class="btn" onclick="generateCompleteProposal()">
+                    🚀 Generate Proposal
+                </button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p><strong>AI sedang bekerja...</strong></p>
+                    <p style="font-size: 12px; color: #666; margin-top: 8px;">
+                        Analyzing needs • Matching products • Generating docs
+                    </p>
+                </div>
+            </div>
+
+            <!-- Workflow & Output -->
+            <div class="card">
+                <h2>⚙️ AI Workflow</h2>
+                
+                <div class="workflow-viz">
+                    <div class="agent-node" id="agent1">
+                        <h3>🎯</h3>
+                        <p>Needs Analyzer</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="agent-node" id="agent2">
+                        <h3>📦</h3>
+                        <p>Product Matcher</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="agent-node" id="agent3">
+                        <h3>📊</h3>
+                        <p>Illustration</p>
+                    </div>
+                </div>
+
+                <div class="output-box" id="outputBox">
+                    <h3>📋 Proposal Ready!</h3>
+                    <div id="outputContent"></div>
+                    
+                    <div class="btn-group">
+                        <button class="btn">📋 Copy</button>
+                        <button class="btn btn-secondary">✓ Send</button>
+                        <button class="btn btn-warning">📄 PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Database -->
+        <div class="card">
+            <h2>📦 Product Database</h2>
+            <div class="product-database">
+                <h4>🏢 Available Products - <span id="currentTime"></span></h4>
+                <div class="product-list" id="productDatabase"></div>
+            </div>
+            
+            <div class="highlight-box blue">
+                <h4>🔄 Real-Time Features:</h4>
+                <ul>
+                    <li>Auto-sync product database</li>
+                    <li>Real-time premium calculation</li>
+                    <li>Product comparison engine</li>
+                    <li>Promotion updates otomatis</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Commission Preview -->
+        <div class="card">
+            <h2>💰 Commission Calculator</h2>
+            <div class="commission-box" id="commissionPreview">
+                <h4>📊 Commission Breakdown</h4>
+                <div class="commission-grid">
+                    <div class="commission-item">
+                        <label>FYC (Year 1)</label>
+                        <div class="value">30-40%</div>
+                    </div>
+                    <div class="commission-item">
+                        <label>Renewal (Y2-5)</label>
+                        <div class="value">10-15%</div>
+                    </div>
+                    <div class="commission-item">
+                        <label>Override</label>
+                        <div class="value">5-8%</div>
+                    </div>
+                    <div class="commission-item">
+                        <label>Bonus</label>
+                        <div class="value">Variable</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KYC Section -->
+        <div class="card">
+            <h2>✅ KYC & Compliance</h2>
+            <div class="kyc-section">
+                <h4>📋 Required Documents</h4>
+                
+                <div class="kyc-item">
+                    <input type="checkbox" id="kyc1" checked disabled>
+                    <label for="kyc1">KTP/SIM/Passport</label>
+                    <span class="status required">Required</span>
+                </div>
+
+                <div class="kyc-item">
+                    <input type="checkbox" id="kyc2" checked disabled>
+                    <label for="kyc2">Income Verification</label>
+                    <span class="status required">Required</span>
+                </div>
+
+                <div class="kyc-item">
+                    <input type="checkbox" id="kyc3" checked disabled>
+                    <label for="kyc3">Health Declaration</label>
+                    <span class="status required">Required</span>
+                </div>
+
+                <div class="kyc-item">
+                    <input type="checkbox" id="kyc4">
+                    <label for="kyc4">Product Disclosure</label>
+                    <span class="status completed">Auto-gen</span>
+                </div>
+            </div>
+
+            <div class="highlight-box orange">
+                <h4>🔒 Compliance Features:</h4>
+                <ul>
+                    <li>Auto-generate regulatory docs</li>
+                    <li>Digital signature ready</li>
+                    <li>Audit trail semua transaksi</li>
+                    <li>PDP Law compliant</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div class="card">
+            <h2>📊 Agency Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>1,247</h3>
+                    <p>Active Policies</p>
+                </div>
+                <div class="metric-card">
+                    <h3>89</h3>
+                    <p>Renewals This Month</p>
+                </div>
+                <div class="metric-card">
+                    <h3>96%</h3>
+                    <p>Renewal Rate</p>
+                </div>
+                <div class="metric-card">
+                    <h3>73%</h3>
+                    <p>Cross-sell Rate</p>
+                </div>
+            </div>
+
+            <div class="client-stats">
+                <h3 style="margin: 20px 0 12px; color: #333; font-size: 15px;">Automation Coverage</h3>
+                <div class="stat-row">
+                    <span>Renewal Reminders</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <span style="margin-left: 10px; font-weight: 600;">100%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Payment Tracking</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 98%"></div>
+                    </div>
+                    <span style="margin-left: 10px; font-weight: 600;">98%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Policy Review</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 91%"></div>
+                    </div>
+                    <span style="margin-left: 10px; font-weight: 600;">91%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Cross-sell</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <span style="margin-left: 10px; font-weight: 600;">85%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROI Section -->
+        <div class="roi-section">
+            <h2>💰 ROI Impact</h2>
+            <p style="color: #666; font-size: 13px; margin-bottom: 16px;">Based on 50+ insurance agencies</p>
+            
+            <div class="roi-grid">
+                <div class="roi-item">
+                    <div class="icon">⏱️</div>
+                    <h3>18 hrs/week</h3>
+                    <p>Time Saved per Agent</p>
+                </div>
+                <div class="roi-item">
+                    <div class="icon">📈</div>
+                    <h3>+45%</h3>
+                    <p>Closing Rate Increase</p>
+                </div>
+                <div class="roi-item">
+                    <div class="icon">💵</div>
+                    <h3>+72%</h3>
+                    <p>Renewal Rate</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+                <h3 style="margin-bottom: 10px; font-size: 16px;">🎯 For Jessica's Agency:</h3>
+                <p style="line-height: 1.6; font-size: 13px; opacity: 0.95;">
+                    Dengan <strong>5 agents</strong>, handle <strong>1,247+ policies</strong> effectively. 
+                    Agents fokus closing, sistem handle renewals & admin.
+                </p>
+                <p style="margin-top: 12px; font-size: 20px; font-weight: 700; text-align: center;">
+                    📈 GWP Increase: <strong>40-55%/year</strong>
+                </p>
+            </div>
+        </div>
+
+        <div class="bottom-spacer"></div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="btn" onclick="document.querySelector('.card').scrollIntoView()">📝 Input</button>
+        <button class="btn btn-secondary" onclick="generateCompleteProposal()">🚀 Generate</button>
+    </div>
+
+    <script>
+        // Product database
+        const productDatabase = [
+            { name: "Term Life", category: "Jiwa", badge: "Best Seller" },
+            { name: "Whole Life", category: "Jiwa", badge: "Popular" },
+            { name: "Unit Link", category: "Investment", badge: "High Return" },
+            { name: "Health Basic", category: "Kesehatan", badge: "Essential" },
+            { name: "Health Premium", category: "Kesehatan", badge: "Comprehensive" },
+            { name: "Critical Illness", category: "Kesehatan", badge: "Important" },
+            { name: "Education Plan", category: "Pendidikan", badge: "For Kids" },
+            { name: "Retirement", category: "Pensiun", badge: "Long-term" }
+        ];
+
+        function loadProductDatabase() {
+            const container = document.getElementById('productDatabase');
+            container.innerHTML = productDatabase.map(product => `
+                <div class="product-item">
+                    <div>
+                        <div class="name">${product.name}</div>
+                        <div class="category">${product.category}</div>
+                    </div>
+                    <div class="badge">${product.badge}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString('id-ID', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+        }
+
+        function generateCompleteProposal() {
+            const clientName = document.getElementById('clientName').value || 'Ibu/Bapak';
+            const age = parseInt(document.getElementById('age').value) || 35;
+            const familyStatus = document.getElementById('familyStatus').value;
+            const premiumBudget = document.getElementById('premiumBudget').value || 'Rp 40.000.000';
+            
+            if (!familyStatus) {
+                alert('Pilih status keluarga!');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('outputBox').classList.remove('show');
+
+            document.querySelectorAll('.agent-node').forEach(node => {
+                node.classList.remove('active');
+            });
+
+            setTimeout(() => document.getElementById('agent1').classList.add('active'), 500);
+            setTimeout(() => document.getElementById('agent2').classList.add('active'), 1500);
+            setTimeout(() => document.getElementById('agent3').classList.add('active'), 2500);
+
+            setTimeout(() => {
+                const category = familyStatus === 'married_with_kid' ? 'young_family' : 'young_single';
+                const plan = getInsurancePlan(category, premiumBudget);
+                
+                let productsHtml = plan.products.map((p, index) => `
+                    <div class="product-card">
+                        <h4>${index + 1}. ${p.name}</h4>
+                        <div class="coverage">💰 ${p.coverage}</div>
+                        <div class="premium">💵 ${p.premium}</div>
+                        <div class="description">${p.description}</div>
+                    </div>
+                `).join('');
+
+                const outputHtml = `
+                    <div class="highlight-box blue">
+                        <h4>📊 Client Profile</h4>
+                        <p style="font-size: 13px;"><strong>${clientName}</strong> | ${age} th | ${familyStatus.replace(/_/g, ' ')}</p>
+                        <p style="font-size: 13px;">Budget: ${premiumBudget}/tahun</p>
+                    </div>
+
+                    <div style="font-weight: 700; color: #333; margin: 14px 0 10px;">🛡️ Protection Plan</div>
+                    ${productsHtml}
+
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px; border-radius: 8px; margin: 14px 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="margin-bottom: 4px; font-size: 14px;">💰 Total Premium/Tahun</h4>
+                            </div>
+                            <div style="font-size: 24px; font-weight: bold;">${plan.totalPremium}</div>
+                        </div>
+                    </div>
+
+                    <div class="commission-box">
+                        <h4>💵 Your Commission</h4>
+                        <div class="commission-grid">
+                            <div class="commission-item">
+                                <label>FYC (35%)</label>
+                                <div class="value">${plan.commission.fyc}</div>
+                            </div>
+                            <div class="commission-item">
+                                <label>Renewal/thn</label>
+                                <div class="value">${plan.commission.renewal}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box orange">
+                        <h4>⏰ Auto Follow-up</h4>
+                        <ul>
+                            <li>Day 3: Follow-up call</li>
+                            <li>Day 14: Policy anniversary</li>
+                            <li>H-14, H-7, H-3: Premium reminder</li>
+                            <li>Quarterly: Policy review</li>
+                        </ul>
+                    </div>
+                `;
+
+                document.getElementById('outputContent').innerHTML = outputHtml;
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('outputBox').classList.add('show');
+                document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            }, 3500);
+        }
+
+        function getInsurancePlan(category, budget) {
+            const plans = {
+                young_single: {
+                    products: [
+                        { name: "Term Life", coverage: "Rp 500.000.000", premium: "Rp 2.400.000/thn", description: "Proteksi jiwa dasar" },
+                        { name: "Health Basic", coverage: "Limit Rp 1.5jt/hari", premium: "Rp 4.800.000/thn", description: "Proteksi kesehatan" },
+                        { name: "Critical Illness", coverage: "Rp 200.000.000", premium: "Rp 2.400.000/thn", description: "44 penyakit kritis" }
+                    ],
+                    totalPremium: "Rp 9.600.000",
+                    commission: { fyc: "Rp 3.360.000", renewal: "Rp 1.152.000" }
+                },
+                young_family: {
+                    products: [
+                        { name: "Whole Life", coverage: "Rp 1.000.000.000", premium: "Rp 12.000.000/thn", description: "Proteksi seumur hidup" },
+                        { name: "Health Family", coverage: "Limit Rp 3jt/hari", premium: "Rp 15.000.000/thn", description: "Keluarga (4 orang)" },
+                        { name: "Education Plan", coverage: "Rp 300jt/anak", premium: "Rp 8.400.000/thn", description: "Dana pendidikan" },
+                        { name: "Critical Illness", coverage: "Rp 500.000.000", premium: "Rp 6.000.000/thn", description: "60 penyakit kritis" }
+                    ],
+                    totalPremium: "Rp 41.400.000",
+                    commission: { fyc: "Rp 14.490.000", renewal: "Rp 4.968.000" }
+                }
+            };
+
+            return plans[category] || plans.young_family;
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadProductDatabase();
+            updateTime();
+            setInterval(updateTime, 60000);
+            
+            document.getElementById('clientName').value = 'Ibu Sarah Tanjung';
+            document.getElementById('age').value = '38';
+            document.getElementById('familyStatus').value = 'married_with_kid';
+            document.getElementById('income').value = 'Rp 25.000.000';
+            document.getElementById('premiumBudget').value = 'Rp 40.000.000';
+            document.getElementById('protectionNeed').value = 'Proteksi jiwa, kesehatan, pendidikan 2 anak';
+            document.getElementById('notes').value = 'Sudah punya BPJS, mau upgrade private';
+        });
+
+        // Prevent zoom on double tap
+        document.addEventListener('dblclick', function(event) {
+            event.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
